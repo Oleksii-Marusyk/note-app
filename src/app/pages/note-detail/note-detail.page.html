@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Edit Note</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content *ngIf="note" class="ion-padding">
+
+  <ion-input
+    placeholder="Title"
+    [(ngModel)]="note.title">
+  </ion-input>
+
+  <ion-textarea
+    placeholder="Content"
+    [(ngModel)]="note.content">
+  </ion-textarea>
+
+  <ion-button expand="block" (click)="save()">
+    Save Changes
+  </ion-button>
+
+  <ion-button color="danger" expand="block" (click)="delete()">
+    Delete
+  </ion-button>
+
+</ion-content>

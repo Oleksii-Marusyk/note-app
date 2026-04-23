@@ -1,0 +1,27 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>My Notes</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <ion-searchbar placeholder="Search notes"
+                 (ionInput)="searchNotes($event)">
+  </ion-searchbar>
+
+  <ion-button expand="block" (click)="addNote()">
+    Add Note
+  </ion-button>
+
+  <ion-card *ngFor="let note of filteredNotes" (click)="openNote(note.id)">
+    <ion-card-header>
+      <ion-card-title>{{ note.title }}</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      {{ note.content }}
+    </ion-card-content>
+  </ion-card>
+
+</ion-content>
